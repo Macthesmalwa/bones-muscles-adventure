@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- htmlaunch:enhanced:v2 -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22hsl(314%2C72%25%2C58%25)%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22hsl(344%2C72%25%2C44%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2246%22%20text-anchor%3D%22middle%22%20font-family%3D%22ui-sans-serif%2Csystem-ui%2C-apple-system%2CSegoe%20UI%2Csans-serif%22%20font-size%3D%2238%22%20font-weight%3D%22800%22%20fill%3D%22%23ffffff%22%3EB%3C%2Ftext%3E%3C%2Fsvg%3E">
+<meta name="theme-color" content="#14577b">
+<meta name="description" content="Bones &amp; Muscles Adventure! | deployed with HTMLaunch">
+<link rel="canonical" href="https://Macthesmalwa.github.io/bones-muscles-adventure/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bones &amp; Muscles Adventure!">
+<meta property="og:title" content="Bones &amp; Muscles Adventure!">
+<meta property="og:description" content="Bones &amp; Muscles Adventure! | deployed with HTMLaunch">
+<meta property="og:url" content="https://Macthesmalwa.github.io/bones-muscles-adventure/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://s.wordpress.com/mshots/v1/https%3A%2F%2FMacthesmalwa.github.io%2Fbones-muscles-adventure%2F?w=1200&h=630">
+<meta property="og:image:alt" content="Bones &amp; Muscles Adventure!">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bones &amp; Muscles Adventure!">
+<meta name="twitter:description" content="Bones &amp; Muscles Adventure! | deployed with HTMLaunch">
+<meta name="twitter:image" content="https://s.wordpress.com/mshots/v1/https%3A%2F%2FMacthesmalwa.github.io%2Fbones-muscles-adventure%2F?w=1200&h=630">
+<meta name="twitter:image:alt" content="Bones &amp; Muscles Adventure!">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bones & Muscles Adventure!</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@600;800&display=swap');
+
+  :root {
+    --bg-sky: #e0f7fa;
+    --bg-mint: #e8f5e9;
+    --primary: #ff6f61;
+    --primary-dark: #e05244;
+    --secondary: #4ecdc4;
+    --secondary-dark: #36b5ac;
+    --accent: #ffe66d;
+    --accent-dark: #f4d03f;
+    --purple: #9b59b6;
+    --blue: #3498db;
+    --green: #2ecc71;
+    --text-dark: #2c3e50;
+    --card-bg: #ffffff;
+  }
+
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .fun-font {
+    font-family: 'Fredoka', cursive, sans-serif;
+    margin: 0;
+  }
+
+  #app {
+    width: 95%;
+    max-width: 900px;
+    min-height: 620px;
+    background: var(--card-bg);
+    border-radius: 30px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15), 0 0 0 8px rgba(255, 255, 255, 0.6);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Header Bar */
+  header {
+    background: linear-gradient(90deg, #ff758c 0%, #ff7eb3 100%);
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    box-shadow: 0 4px 12px rgba(255, 117, 140, 0.3);
+    z-index: 10;
+  }
+
+  .header-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-shadow: 1px 2px 0 rgba(0,0,0,0.15);
+  }
+
+  .hud {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .badge {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(4px);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 800;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: 2px solid rgba(255,255,255,0.4);
+  }
+
+  .icon-btn {
+    background: white;
+    color: var(--primary);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 0 #ddd;
+    transition: transform 0.1s;
+  }
+
+  .icon-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #ddd;
+  }
+
+  /* Progress Tracker */
+  .stage-bar {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px;
+    background: #fdf6f8;
+    border-bottom: 2px dashed #f3d1dc;
+  }
+
+  .stage-pill {
+    padding: 5px 14px;
+    border-radius: 16px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    background: #eee;
+    color: #888;
+    transition: all 0.3s;
+  }
+
+  .stage-pill.active {
+    background: var(--accent);
+    color: var(--text-dark);
+    box-shadow: 0 3px 0 var(--accent-dark);
+    transform: scale(1.05);
+  }
+
+  .stage-pill.done {
+    background: var(--green);
+    color: white;
+  }
+
+  /* Screens */
+  .screen {
+    display: none;
+    flex: 1;
+    padding: 24px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .screen.active {
+    display: flex;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Buttons */
+  .btn-big {
+    background: var(--green);
+    color: white;
+    border: none;
+    padding: 16px 36px;
+    font-size: 1.4rem;
+    font-family: 'Fredoka', cursive;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #219653;
+    transition: all 0.15s;
+    margin-top: 16px;
+  }
+
+  .btn-big:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+  }
+
+  .btn-big:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #219653;
+  }
+
+  /* Start Screen */
+  .hero-art {
+    width: 180px;
+    height: 180px;
+    margin-bottom: 10px;
+    animation: bounce 2.5s infinite ease-in-out;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .subtitle {
+    font-size: 1.15rem;
+    color: #555;
+    max-width: 550px;
+    margin: 10px 0 20px;
+    line-height: 1.5;
+  }
+
+  .fact-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .chip {
+    background: #eef9ff;
+    border: 2px solid #bae6fd;
+    color: #0369a1;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 800;
+    font-size: 0.95rem;
+  }
+
+  /* Stage 1: Riddles & Quiz */
+  .question-card {
+    background: #fff9db;
+    border: 4px solid #ffe066;
+    border-radius: 24px;
+    padding: 24px;
+    width: 100%;
+    max-width: 650px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 0 #f5d042;
+  }
+
+  .q-tag {
+    display: inline-block;
+    background: var(--purple);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+
+  .q-text {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #2c3e50;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    width: 100%;
+    max-width: 650px;
+  }
+
+  .option-btn {
+    background: #f0f9ff;
+    border: 3px solid #7dd3fc;
+    border-radius: 20px;
+    padding: 18px;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #0c4a6e;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #38bdf8;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    background: #e0f2fe;
+  }
+
+  .option-btn.correct {
+    background: #dcfce7;
+    border-color: #22c55e;
+    color: #14532d;
+    box-shadow: 0 5px 0 #16a34a;
+    animation: pop 0.3s ease;
+  }
+
+  .option-btn.wrong {
+    background: #fee2e2;
+    border-color: #ef4444;
+    color: #7f1d1d;
+    box-shadow: 0 5px 0 #dc2626;
+    animation: shake 0.4s ease;
+  }
+
+  @keyframes pop {
+    50% { transform: scale(1.06); }
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+  }
+
+  .feedback-banner {
+    margin-top: 18px;
+    min-height: 44px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    padding: 10px 20px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  /* Stage 2: Catcher Mini-Game */
+  #catcher-area {
+    width: 100%;
+    max-width: 720px;
+    height: 360px;
+    background: linear-gradient(180deg, #dff9fb 0%, #c7ecee 80%, #95afc0 80%, #7ed6df 100%);
+    border-radius: 24px;
+    border: 4px solid #48dbfb;
+    position: relative;
+    overflow: hidden;
+    touch-action: none;
+    cursor: ew-resize;
+  }
+
+  .power-meter-wrap {
+    width: 100%;
+    max-width: 720px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .power-bar-bg {
+    flex: 1;
+    height: 24px;
+    background: #eee;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 3px solid #ccc;
+  }
+
+  .power-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #f1c40f, #2ecc71);
+    transition: width 0.2s;
+  }
+
+  #player-basket {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 75px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .falling-item {
+    position: absolute;
+    top: -60px;
+    width: 78px;
+    padding: 6px;
+    border-radius: 16px;
+    background: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-align: center;
+  }
+
+  .falling-item.good { border: 3px solid #2ecc71; color: #1e8449; }
+  .falling-item.bad { border: 3px solid #e74c3c; color: #922b21; }
+  .falling-item span.emoji { font-size: 1.9rem; line-height: 1.1; }
+
+  /* Stage 3: Visual Detective (Posture & Skeletons) */
+  .visual-cards {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 740px;
+    margin-top: 10px;
+  }
+
+  .v-card {
+    background: #ffffff;
+    border: 4px solid #cbd5e1;
+    border-radius: 24px;
+    padding: 16px;
+    width: 210px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #94a3b8;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .v-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--secondary);
+    box-shadow: 0 10px 0 var(--secondary-dark);
+  }
+
+  .v-card.correct {
+    border-color: var(--green);
+    background: #f0fdf4;
+    box-shadow: 0 6px 0 #16a34a;
+  }
+
+  .v-card.wrong {
+    border-color: #ef4444;
+    background: #fef2f2;
+    box-shadow: 0 6px 0 #dc2626;
+  }
+
+  /* Stage 4: Match the Following */
+  .match-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    width: 100%;
+    max-width: 720px;
+    margin-top: 12px;
+  }
+
+  .match-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .match-item {
+    padding: 14px 16px;
+    border-radius: 16px;
+    font-weight: 800;
+    font-size: 1.05rem;
+    cursor: pointer;
+    border: 3px solid #cbd5e1;
+    background: #f8fafc;
+    box-shadow: 0 4px 0 #94a3b8;
+    transition: all 0.15s;
+  }
+
+  .match-item.left { background: #eff6ff; border-color: #93c5fd; box-shadow: 0 4px 0 #60a5fa; }
+  .match-item.right { background: #fdf4ff; border-color: #f0abfc; box-shadow: 0 4px 0 #e879f9; }
+
+  .match-item.selected {
+    transform: scale(1.04);
+    border-color: #f59e0b;
+    background: #fef3c7;
+    box-shadow: 0 4px 0 #d97706;
+  }
+
+  .match-item.matched {
+    background: #dcfce7;
+    border-color: #22c55e;
+    color: #166534;
+    box-shadow: 0 2px 0 #16a34a;
+    opacity: 0.75;
+    pointer-events: none;
+  }
+
+  /* Certificate Screen */
+  .certificate {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border: 6px double #f59e0b;
+    border-radius: 24px;
+    padding: 24px 32px;
+    max-width: 620px;
+    width: 100%;
+    box-shadow: 0 12px 30px rgba(245, 158, 11, 0.25);
+    position: relative;
+  }
+
+  .name-input {
+    font-family: 'Fredoka', cursive;
+    font-size: 1.4rem;
+    text-align: center;
+    border: none;
+    border-bottom: 3px dashed #d97706;
+    background: transparent;
+    color: #b45309;
+    padding: 4px 12px;
+    margin: 8px 0;
+    outline: none;
+    width: 80%;
+  }
+
+  .confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    animation: fallConfetti 3s linear forwards;
+    pointer-events: none;
+  }
+
+  @keyframes fallConfetti {
+    to {
+      transform: translateY(650px) rotate(720deg);
+      opacity: 0;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .options-grid { grid-template-columns: 1fr; }
+    .match-container { flex-direction: column; }
+    .v-card { width: 150px; padding: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="app">
+  <header>
+    <div class="header-title">
+      <span>🦴</span>
+      <span class="fun-font">Bones & Muscles Adventure</span>
+    </div>
+    <div class="hud">
+      <div class="badge" title="Your Stars">⭐ <span id="score">0</span></div>
+      <button class="icon-btn" id="sound-toggle" title="Toggle Sound">🔊</button>
+    </div>
+  </header>
+
+  <div class="stage-bar">
+    <div class="stage-pill active" id="pill-1">1. Body Riddles</div>
+    <div class="stage-pill" id="pill-2">2. Power Catcher</div>
+    <div class="stage-pill" id="pill-3">3. Posture & Skeletons</div>
+    <div class="stage-pill" id="pill-4">4. Word Match</div>
+  </div>
+
+  <!-- START SCREEN -->
+  <div class="screen active" id="screen-start">
+    <svg class="hero-art" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="90" fill="#ffe66d" opacity="0.4"/>
+      <!-- Cute Smiling Bone Character -->
+      <g transform="translate(100,100) rotate(-15)">
+        <circle cx="-48" cy="-14" r="16" fill="#fff" stroke="#2c3e50" stroke-width="4"/>
+        <circle cx="-48" cy="14" r="16" fill="#fff" stroke="#2c3e50" stroke-width="4"/>
+        <circle cx="48" cy="-14" r="16" fill="#fff" stroke="#2c3e50" stroke-width="4"/>
+        <circle cx="48" cy="14" r="16" fill="#fff" stroke="#2c3e50" stroke-width="4"/>
+        <rect x="-48" y="-16" width="96" height="32" fill="#fff"/>
+        <line x1="-36" y1="-16" x2="36" y2="-16" stroke="#2c3e50" stroke-width="4"/>
+        <line x1="-36" y1="16" x2="36" y2="16" stroke="#2c3e50" stroke-width="4"/>
+        <!-- Cute Face -->
+        <circle cx="-12" cy="-3" r="4" fill="#2c3e50"/>
+        <circle cx="12" cy="-3" r="4" fill="#2c3e50"/>
+        <path d="M -8 5 Q 0 13 8 5" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <!-- Flexing Arm Icon -->
+      <text x="135" y="165" font-size="48">💪</text>
+      <text x="25" y="65" font-size="38">✨</text>
+    </svg>
+
+    <h1 style="font-size: 2.3rem; color: #ff6f61;">Ready to Explore Your Body?</h1>
+    <p class="subtitle">
+      Discover how <strong>206 bones</strong> and more than <strong>600 muscles</strong> work together to help us walk, run, write, and play!
+    </p>
+    <div class="fact-chips">
+      <div class="chip">🦴 206 Hard Bones</div>
+      <div class="chip">💪 600+ Soft Muscles</div>
+      <div class="chip">🤸 Bendy Joints</div>
+      <div class="chip">🧍 Good Posture</div>
+    </div>
+    <button class="btn-big" onclick="startGame()">Let's Play! 🚀</button>
+  </div>
+
+  <!-- STAGE 1: RIDDLES & FACTS -->
+  <div class="screen" id="screen-stage1">
+    <div class="question-card">
+      <div class="q-tag" id="s1-tag">Riddle 1 of 5</div>
+      <div class="q-text" id="s1-question">I am the hard part of the body that protects soft inner parts. Who am I?</div>
+    </div>
+    <div class="options-grid" id="s1-options"></div>
+    <div class="feedback-banner" id="s1-feedback"></div>
+  </div>
+
+  <!-- STAGE 2: HEALTHY HABITS CATCHER -->
+  <div class="screen" id="screen-stage2">
+    <h2 style="color: #0284c7; margin-bottom: 6px;">Catch Healthy Foods & Exercise!</h2>
+    <p style="margin: 0 0 10px; font-weight: 700; color: #555;">Move left & right to catch Milk, Fruits, Veggies & Exercise. Avoid junk & slouching!</p>
+    <div class="power-meter-wrap">
+      <span style="font-weight: 800;">💪 Strength Meter:</span>
+      <div class="power-bar-bg">
+        <div class="power-bar-fill" id="power-fill"></div>
+      </div>
+      <span id="power-text" style="font-weight: 800;">0 / 100</span>
+    </div>
+    <div id="catcher-area">
+      <div id="player-basket">
+        <div style="font-size: 2.6rem;">🧺</div>
+        <div style="background:#ff6f61; color:white; padding:2px 8px; border-radius:10px; font-size:0.75rem; font-weight:800;">Strong Kid</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 3: POSTURE & SKELETON DETECTIVE -->
+  <div class="screen" id="screen-stage3">
+    <div class="q-tag" id="s3-tag" style="background: #0ea5e9;">Visual Detective 1 of 4</div>
+    <h2 id="s3-prompt" style="font-size: 1.5rem; margin-bottom: 12px;">Click the picture showing GOOD sitting posture!</h2>
+    <div class="visual-cards" id="s3-cards"></div>
+    <div class="feedback-banner" id="s3-feedback"></div>
+  </div>
+
+  <!-- STAGE 4: MATCH THE FOLLOWING -->
+  <div class="screen" id="screen-stage4">
+    <h2 style="color: #9b59b6;">Match the Body Partners!</h2>
+    <p style="margin: 4px 0 12px; font-weight: 700; color: #555;">Tap one card on the left, then tap its matching partner on the right!</p>
+    <div class="match-container">
+      <div class="match-col" id="match-left"></div>
+      <div class="match-col" id="match-right"></div>
+    </div>
+    <div class="feedback-banner" id="s4-feedback"></div>
+  </div>
+
+  <!-- VICTORY SCREEN -->
+  <div class="screen" id="screen-win">
+    <div class="certificate">
+      <div style="font-size: 3rem;">🏆</div>
+      <h1 style="color: #d97706; font-size: 2rem;">Junior Body Expert!</h1>
+      <p style="font-weight: 700; color: #78350f; margin: 8px 0;">This awesome certificate is awarded to:</p>
+      <input type="text" class="name-input" id="kid-name" value="Super Learner" maxlength="24" aria-label="Your Name"/>
+      <p style="font-size: 1rem; color: #555; margin: 10px 0;">
+        For mastering <strong>Bones, Muscles, Joints, Healthy Food & Good Posture</strong>!
+      </p>
+      <div style="font-size: 1.5rem; font-weight: 800; color: #16a34a; margin-top: 8px;">
+        Total Score: ⭐ <span id="final-score">0</span> Stars!
+      </div>
+    </div>
+    <button class="btn-big" style="background: #3498db; box-shadow: 0 6px 0 #2980b9;" onclick="resetGame()">Play Again 🔄</button>
+  </div>
+</div>
+
+<script>
+  /* ================= SOUND ENGINE (Web Audio API) ================= */
+  let audioCtx = null;
+  let soundEnabled = true;
+
+  function initAudio() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+
+  document.getElementById('sound-toggle').addEventListener('click', () => {
+    soundEnabled = !soundEnabled;
+    document.getElementById('sound-toggle').textContent = soundEnabled ? '🔊' : '🔇';
+    if (soundEnabled) {
+      initAudio();
+      playTone(523.25, 'sine', 0.12);
+    }
+  });
+
+  function playTone(freq, type = 'sine', duration = 0.15, delay = 0) {
+    if (!soundEnabled) return;
+    initAudio();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+    gain.gain.setValueAtTime(0.18, audioCtx.currentTime + delay);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(audioCtx.currentTime + delay);
+    osc.stop(audioCtx.currentTime + delay + duration);
+  }
+
+  function playCorrect() {
+    playTone(523.25, 'triangle', 0.12, 0);
+    playTone(659.25, 'triangle', 0.12, 0.1);
+    playTone(783.99, 'triangle', 0.22, 0.2);
+  }
+
+  function playWrong() {
+    playTone(220, 'sawtooth', 0.18, 0);
+    playTone(185, 'sawtooth', 0.25, 0.15);
+  }
+
+  function playCatchGood() {
+    playTone(587.33, 'sine', 0.1, 0);
+    playTone(880, 'sine', 0.15, 0.08);
+  }
+
+  function playFanfare() {
+    const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+    const times = [0, 0.12, 0.24, 0.36, 0.52, 0.65];
+    notes.forEach((n, i) => playTone(n, 'triangle', 0.22, times[i]));
+  }
+
+  /* ================= GAME STATE ================= */
+  let score = 0;
+  function addScore(pts) {
+    score += pts;
+    document.getElementById('score').textContent = score;
+  }
+
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function setStagePill(stageNum) {
+    for (let i = 1; i <= 4; i++) {
+      const pill = document.getElementById(`pill-${i}`);
+      pill.classList.remove('active', 'done');
+      if (i < stageNum) pill.classList.add('done');
+      if (i === stageNum) pill.classList.add('active');
+    }
+  }
+
+  function startGame() {
+    initAudio();
+    playCorrect();
+    score = 0;
+    document.getElementById('score').textContent = '0';
+    startStage1();
+  }
+
+  function resetGame() {
+    playTone(440, 'sine', 0.15);
+    setStagePill(1);
+    showScreen('screen-start');
+  }
+
+  /* ================= STAGE 1: RIDDLES & FACTS ================= */
+  const stage1Questions = [
+    {
+      tag: "Who Am I? (1/5)",
+      q: "I am the hard part of the body that protects soft inner parts. Who am I?",
+      options: [
+        { text: "🦴 Bones", correct: true },
+        { text: "💪 Muscles", correct: false },
+        { text: "🧥 Skin", correct: false },
+        { text: "💇 Hair", correct: false }
+      ],
+      fact: "Yes! Bones are hard and protect our soft inner organs!"
+    },
+    {
+      tag: "Who Am I? (2/5)",
+      q: "I am the soft part below the skin that covers the bones and helps you move!",
+      options: [
+        { text: "🦴 Skeleton", correct: false },
+        { text: "💪 Muscles", correct: true },
+        { text: "🦷 Teeth", correct: false },
+        { text: "💅 Nails", correct: false }
+      ],
+      fact: "Awesome! There are more than 600 muscles in our body!"
+    },
+    {
+      tag: "Who Am I? (3/5)",
+      q: "I am a framework of 206 bones that helps you stand erect!",
+      options: [
+        { text: "🔗 Joint", correct: false },
+        { text: "🦴 Skeleton", correct: true },
+        { text: "💪 Arm Muscle", correct: false },
+        { text: "🍎 Healthy Food", correct: false }
+      ],
+      fact: "Spot on! Without a skeleton, we could not stand straight!"
+    },
+    {
+      tag: "Who Am I? (4/5)",
+      q: "I am the place where two bones meet, like your knee, elbow, and neck!",
+      options: [
+        { text: "🔗 Joint", correct: true },
+        { text: "🦴 Skull", correct: false },
+        { text: "🧥 Skin", correct: false },
+        { text: "🧍 Posture", correct: false }
+      ],
+      fact: "Great job! Joints let us bend our legs, arms, and neck!"
+    },
+    {
+      tag: "Odd One Out! (5/5)",
+      q: "Which one is NOT a joint? (Knee, Nose, Elbow, Neck)",
+      options: [
+        { text: "🦵 Knee", correct: false },
+        { text: "👃 Nose", correct: true },
+        { text: "💪 Elbow", correct: false },
+        { text: "🦒 Neck", correct: false }
+      ],
+      fact: "You got it! Knee, elbow, and neck are joints, not the nose!"
+    }
+  ];
+
+  let s1Index = 0;
+  let s1Locked = false;
+
+  function startStage1() {
+    s1Index = 0;
+    setStagePill(1);
+    showScreen('screen-stage1');
+    renderS1Question();
+  }
+
+  function renderS1Question() {
+    s1Locked = false;
+    const item = stage1Questions[s1Index];
+    document.getElementById('s1-tag').textContent = item.tag;
+    document.getElementById('s1-question').textContent = item.q;
+    const fb = document.getElementById('s1-feedback');
+    fb.textContent = '';
+    fb.style.background = 'transparent';
+
+    const grid = document.getElementById('s1-options');
+    grid.innerHTML = '';
+    item.options.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.textContent = opt.text;
+      btn.onclick = () => handleS1Answer(btn, opt.correct, item.fact);
+      grid.appendChild(btn);
+    });
+  }
+
+  function handleS1Answer(btn, isCorrect, fact) {
+    if (s1Locked) return;
+    const fb = document.getElementById('s1-feedback');
+    if (isCorrect) {
+      s1Locked = true;
+      btn.classList.add('correct');
+      playCorrect();
+      addScore(10);
+      fb.textContent = "🎉 " + fact;
+      fb.style.background = "#dcfce7";
+      fb.style.color = "#166534";
+      setTimeout(() => {
+        s1Index++;
+        if (s1Index < stage1Questions.length) {
+          renderS1Question();
+        } else {
+          startStage2();
+        }
+      }, 1500);
+    } else {
+      btn.classList.add('wrong');
+      playWrong();
+      fb.textContent = "🤔 Oops! Try another answer!";
+      fb.style.background = "#fee2e2";
+      fb.style.color = "#991b1b";
+    }
+  }
+
+  /* ================= STAGE 2: HEALTHY HABITS CATCHER ================= */
+  let catcherInterval = null;
+  let animFrameId = null;
+  let powerScore = 0;
+  let basketX = 50; // percentage
+  let fallingObjects = [];
+  let stage2Active = false;
+
+  const catcherCatalog = [
+    { emoji: "🥛", label: "Milk", good: true },
+    { emoji: "🥦", label: "Veggies", good: true },
+    { emoji: "🍎", label: "Fruits", good: true },
+    { emoji: "🏊", label: "Swimming", good: true },
+    { emoji: "🚴", label: "Cycling", good: true },
+    { emoji: "🏃", label: "Running", good: true },
+    { emoji: "📺", label: "Too Much TV", good: false },
+    { emoji: "🍔", label: "Junk Food", good: false },
+    { emoji: "🛋️", label: "Slouching", good: false }
+  ];
+
+  function startStage2() {
+    setStagePill(2);
+    showScreen('screen-stage2');
+    powerScore = 0;
+    fallingObjects = [];
+    stage2Active = true;
+    updatePowerBar();
+
+    const area = document.getElementById('catcher-area');
+    // clear old items
+    area.querySelectorAll('.falling-item').forEach(el => el.remove());
+
+    const moveBasket = (clientX) => {
+      const rect = area.getBoundingClientRect();
+      let relX = ((clientX - rect.left) / rect.width) * 100;
+      relX = Math.max(8, Math.min(92, relX));
+      basketX = relX;
+      document.getElementById('player-basket').style.left = basketX + '%';
+    };
+
+    area.onmousemove = (e) => moveBasket(e.clientX);
+    area.ontouchmove = (e) => {
+      if (e.touches.length > 0) moveBasket(e.touches[0].clientX);
+    };
+
+    catcherInterval = setInterval(spawnItem, 850);
+    spawnItem();
+    animFrameId = requestAnimationFrame(updateCatcher);
+  }
+
+  function spawnItem() {
+    if (!stage2Active) return;
+    const area = document.getElementById('catcher-area');
+    const data = catcherCatalog[Math.floor(Math.random() * catcherCatalog.length)];
+    const el = document.createElement('div');
+    el.className = 'falling-item ' + (data.good ? 'good' : 'bad');
+    el.innerHTML = `<span class="emoji">${data.emoji}</span><span>${data.label}</span>`;
+    const xPct = 10 + Math.random() * 80;
+    el.style.left = xPct + '%';
+    el.style.transform = 'translateX(-50%)';
+    area.appendChild(el);
+
+    fallingObjects.push({
+      el,
+      xPct,
+      y: -50,
+      speed: 2.3 + Math.random() * 1.4,
+      good: data.good
+    });
+  }
+
+  function updatePowerBar() {
+    document.getElementById('power-fill').style.width = powerScore + '%';
+    document.getElementById('power-text').textContent = `${powerScore} / 100`;
+  }
+
+  function updateCatcher() {
+    if (!stage2Active) return;
+    const area = document.getElementById('catcher-area');
+    const areaH = area.clientHeight || 360;
+
+    for (let i = fallingObjects.length - 1; i >= 0; i--) {
+      const obj = fallingObjects[i];
+      obj.y += obj.speed;
+      obj.el.style.top = obj.y + 'px';
+
+      // Check collision with basket near bottom
+      if (obj.y > areaH - 95 && obj.y < areaH - 20 && Math.abs(obj.xPct - basketX) < 13) {
+        if (obj.good) {
+          playCatchGood();
+          powerScore = Math.min(100, powerScore + 15);
+          addScore(5);
+        } else {
+          playWrong();
+          powerScore = Math.max(0, powerScore - 10);
+        }
+        updatePowerBar();
+        obj.el.remove();
+        fallingObjects.splice(i, 1);
+
+        if (powerScore >= 100) {
+          endStage2();
+          return;
+        }
+        continue;
+      }
+
+      if (obj.y > areaH + 20) {
+        obj.el.remove();
+        fallingObjects.splice(i, 1);
+      }
+    }
+
+    animFrameId = requestAnimationFrame(updateCatcher);
+  }
+
+  function endStage2() {
+    stage2Active = false;
+    clearInterval(catcherInterval);
+    cancelAnimationFrame(animFrameId);
+    playCorrect();
+    setTimeout(startStage3, 700);
+  }
+
+  /* ================= STAGE 3: POSTURE & SKELETON DETECTIVE ================= */
+  const stage3Rounds = [
+    {
+      tag: "Posture Check (1/4)",
+      prompt: "Click the kid with GOOD sitting posture (straight back, feet flat)!",
+      cards: [
+        {
+          title: "Straight Back",
+          correct: true,
+          svg: `<svg width="120" height="120" viewBox="0 0 120 120">
+            <rect x="25" y="65" width="45" height="8" fill="#8d6e63"/>
+            <rect x="25" y="25" width="8" height="85" fill="#8d6e63"/>
+            <rect x="62" y="65" width="8" height="45" fill="#8d6e63"/>
+            <circle cx="48" cy="25" r="11" fill="#ffccbc"/>
+            <line x1="48" y1="36" x2="48" y2="65" stroke="#3498db" stroke-width="10" stroke-linecap="round"/>
+            <line x1="48" y1="65" x2="78" y2="65" stroke="#2c3e50" stroke-width="8" stroke-linecap="round"/>
+            <line x1="78" y1="65" x2="78" y2="105" stroke="#2c3e50" stroke-width="8" stroke-linecap="round"/>
+            <line x1="35" y1="108" x2="95" y2="108" stroke="#2ecc71" stroke-width="4"/>
+          </svg>`
+        },
+        {
+          title: "Bent Shoulders",
+          correct: false,
+          svg: `<svg width="120" height="120" viewBox="0 0 120 120">
+            <rect x="25" y="65" width="45" height="8" fill="#8d6e63"/>
+            <rect x="25" y="25" width="8" height="85" fill="#8d6e63"/>
+            <rect x="62" y="65" width="8" height="45" fill="#8d6e63"/>
+            <circle cx="68" cy="34" r="11" fill="#ffccbc"/>
+            <path d="M 48 65 Q 45 42 64 38" fill="none" stroke="#e74c3c" stroke-width="10" stroke-linecap="round"/>
+            <line x1="48" y1="65" x2="78" y2="65" stroke="#2c3e50" stroke-width="8" stroke-linecap="round"/>
+            <line x1="78" y1="65" x2="92" y2="100" stroke="#2c3e50" stroke-width="8" stroke-linecap="round"/>
+          </svg>`
+        }
+      ],
+      fact: "Right! Keep your back straight and feet flat on the floor when sitting!"
+    },
+    {
+      tag: "Skeleton Detective (2/4)",
+      prompt: "Look at the long neck skeleton! Which animal is this?",
+      cards: [
+        {
+          title: "Rabbit",
+          correct: false,
+          svg: `<svg width="120" height="120" viewBox="0 0 120 120">
+            <ellipse cx="60" cy="75" rx="22" ry="14" fill="none" stroke="#64748b" stroke-width="4" stroke-dasharray="6 3"/>
+            <circle cx="82" cy="60" r="10" fill="none" stroke="#64748b" stroke-width="4"/>
+            <ellipse cx="78" cy="40" rx="4" ry="14" fill="none" stroke="#64748b" stroke-width="3"/>
+          </svg>`
+        },
+        {
+          title: "Giraffe",
+          correct: true,
+          svg: `<svg width="120" height="120" viewBox="0 0 120 120">
+            <ellipse cx="45" cy="72" rx="18" ry="11" fill="none" stroke="#f59e0b" stroke-width="4" stroke-dasharray="5 3"/>
+            <line x1="60" y1="68" x2="82" y2="20" stroke="#f59e0b" stroke-width="6" stroke-dasharray="6 3"/>
+            <ellipse cx="87" cy="18" rx="9" ry="5" fill="none" stroke="#f59e0b" stroke-width="4"/>
+            <line x1="33" y1="80" x2="30" y2="112" stroke="#f59e0b" stroke-width="4"/>
+            <line x1="57" y1="80" x2="60" y2="112" stroke="#f59e0b" stroke-width="4"/>
+          </svg>`
+        },
+        {
+          title: "Elephant",
+          correct: false,
+          svg: `<svg width="120" height="120" viewBox="0 0 120 120">
+            <ellipse cx="52" cy="65" rx="26" ry="18" fill="none" stroke="#64748b" stroke-width="4" stroke-dasharray="6 3"/>
+            <circle cx="82" cy="58" r="13" fill="none" stroke="#64748b" stroke-width="4"/>
+            <path d="M 92 64 Q 105 75 98 88" fill="none" stroke="#64748b" stroke-width="4"/>
+          </svg>`
+        }
+      ],
+      fact: "Amazing! A giraffe's skeleton has super long neck and leg bones!"
+    },
+    {
+      tag: "Skeleton Detective (3/4)",
+      prompt: "Which skeleton has big tusks and a giant ribcage?",
+      cards: [
+        {
+          title: "Elephant",
+          correct: true,
+          svg: `<svg width="120" height="120" viewBox="0 0 120 120">
+            <ellipse cx="48" cy="62" rx="26" ry="18" fill="none" stroke="#3b82f6" stroke-width="4" stroke-dasharray="6 3"/>
+            <circle cx="80" cy="54" r="14" fill="none" stroke="#3b82f6" stroke-width="4"/>
+            <path d="M 88 64 Q 108 66 112 52" fill="none" stroke="#3b82f6" stroke-width="4" stroke-linecap="round"/>
+            <line x1="32" y1="78" x2="32" y2="108" stroke="#3b82f6" stroke-width="5"/>
+            <line x1="62" y1="78" x2="62" y2="108" stroke="#3b82f6" stroke-width="5"/>
+          </svg>`
+        },
+        {
+          title: "Rabbit",
+          correct: false,
+          svg: `<svg width="120" height="120" viewBox="0 0 120 120">
+            <ellipse cx="55" cy="78" rx="18" ry="12" fill="none" stroke="#64748b" stroke-width="4" stroke-dasharray="5 3"/>
+            <circle cx="76" cy="65" r="9" fill="none" stroke="#64748b" stroke-width="4"/>
+            <ellipse cx="72" cy="45" rx="3" ry="13" fill="none" stroke="#64748b" stroke-width="3"/>
+          </svg>`
+        }
+      ],
+      fact: "Yes! That giant strong skeleton belongs to an elephant!"
+    },
+    {
+      tag: "Posture Check (4/4)",
+      prompt: "Which kid has GOOD standing posture?",
+      cards: [
+        {
+          title: "Leaning Forward",
+          correct: false,
+          svg: `<svg width="120" height="120" viewBox="0 0 120 120">
+            <circle cx="72" cy="24" r="11" fill="#ffccbc"/>
+            <path d="M 55 62 Q 55 40 68 32" fill="none" stroke="#e74c3c" stroke-width="10" stroke-linecap="round"/>
+            <line x1="55" y1="62" x2="50" y2="106" stroke="#2c3e50" stroke-width="8" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          title: "Standing Straight",
+          correct: true,
+          svg: `<svg width="120" height="120" viewBox="0 0 120 120">
+            <circle cx="60" cy="22" r="11" fill="#ffccbc"/>
+            <line x1="60" y1="34" x2="60" y2="66" stroke="#2ecc71" stroke-width="11" stroke-linecap="round"/>
+            <line x1="54" y1="66" x2="54" y2="106" stroke="#2c3e50" stroke-width="7" stroke-linecap="round"/>
+            <line x1="66" y1="66" x2="66" y2="106" stroke="#2c3e50" stroke-width="7" stroke-linecap="round"/>
+          </svg>`
+        }
+      ],
+      fact: "Fantastic! Keep your back straight and weight evenly on both feet!"
+    }
+  ];
+
+  let s3Index = 0;
+  let s3Locked = false;
+
+  function startStage3() {
+    s3Index = 0;
+    setStagePill(3);
+    showScreen('screen-stage3');
+    renderS3Round();
+  }
+
+  function renderS3Round() {
+    s3Locked = false;
+    const round = stage3Rounds[s3Index];
+    document.getElementById('s3-tag').textContent = round.tag;
+    document.getElementById('s3-prompt').textContent = round.prompt;
+    const fb = document.getElementById('s3-feedback');
+    fb.textContent = '';
+    fb.style.background = 'transparent';
+
+    const container = document.getElementById('s3-cards');
+    container.innerHTML = '';
+    round.cards.forEach(c => {
+      const card = document.createElement('div');
+      card.className = 'v-card';
+      card.innerHTML = `${c.svg}<div style="font-weight:800; margin-top:8px; font-size:1.1rem;">${c.title}</div>`;
+      card.onclick = () => {
+        if (s3Locked) return;
+        if (c.correct) {
+          s3Locked = true;
+          card.classList.add('correct');
+          playCorrect();
+          addScore(10);
+          fb.textContent = "🌟 " + round.fact;
+          fb.style.background = "#dcfce7";
+          fb.style.color = "#166534";
+          setTimeout(() => {
+            s3Index++;
+            if (s3Index < stage3Rounds.length) {
+              renderS3Round();
+            } else {
+              startStage4();
+            }
+          }, 1500);
+        } else {
+          card.classList.add('wrong');
+          playWrong();
+          fb.textContent = "🧐 Look closely and try the other picture!";
+          fb.style.background = "#fee2e2";
+          fb.style.color = "#991b1b";
+        }
+      };
+      container.appendChild(card);
+    });
+  }
+
+  /* ================= STAGE 4: MATCH THE FOLLOWING ================= */
+  const matchPairs = [
+    { id: 1, left: "Knee and elbow", right: "Joints" },
+    { id: 2, left: "Muscles", right: "Soft parts" },
+    { id: 3, left: "Straight back", right: "Good posture" },
+    { id: 4, left: "Exercise", right: "Strong bones & muscles" },
+    { id: 5, left: "Skeleton", right: "Framework of bones" }
+  ];
+
+  let selectedLeft = null;
+  let matchedCount = 0;
+
+  function startStage4() {
+    setStagePill(4);
+    showScreen('screen-stage4');
+    selectedLeft = null;
+    matchedCount = 0;
+    const fb = document.getElementById('s4-feedback');
+    fb.textContent = '';
+    fb.style.background = 'transparent';
+
+    const leftCol = document.getElementById('match-left');
+    const rightCol = document.getElementById('match-right');
+    leftCol.innerHTML = '';
+    rightCol.innerHTML = '';
+
+    const shuffledRight = [...matchPairs].sort(() => Math.random() - 0.5);
+
+    matchPairs.forEach(pair => {
+      const lDiv = document.createElement('div');
+      lDiv.className = 'match-item left';
+      lDiv.textContent = pair.left;
+      lDiv.dataset.id = pair.id;
+      lDiv.onclick = () => {
+        playTone(440, 'sine', 0.08);
+        document.querySelectorAll('.match-item.left').forEach(el => el.classList.remove('selected'));
+        lDiv.classList.add('selected');
+        selectedLeft = lDiv;
+      };
+      leftCol.appendChild(lDiv);
+    });
+
+    shuffledRight.forEach(pair => {
+      const rDiv = document.createElement('div');
+      rDiv.className = 'match-item right';
+      rDiv.textContent = pair.right;
+      rDiv.dataset.id = pair.id;
+      rDiv.onclick = () => {
+        if (!selectedLeft) {
+          fb.textContent = "👈 Tap an item on the left column first!";
+          fb.style.background = "#fef3c7";
+          fb.style.color = "#92400e";
+          return;
+        }
+        if (selectedLeft.dataset.id === rDiv.dataset.id) {
+          playCorrect();
+          addScore(10);
+          selectedLeft.classList.remove('selected');
+          selectedLeft.classList.add('matched');
+          rDiv.classList.add('matched');
+          selectedLeft = null;
+          matchedCount++;
+          fb.textContent = "✅ Perfect match!";
+          fb.style.background = "#dcfce7";
+          fb.style.color = "#166534";
+
+          if (matchedCount === matchPairs.length) {
+            setTimeout(showVictory, 900);
+          }
+        } else {
+          playWrong();
+          fb.textContent = "❌ Not quite! Try another match.";
+          fb.style.background = "#fee2e2";
+          fb.style.color = "#991b1b";
+        }
+      };
+      rightCol.appendChild(rDiv);
+    });
+  }
+
+  /* ================= VICTORY & CONFETTI ================= */
+  function showVictory() {
+    document.getElementById('pill-4').classList.remove('active');
+    document.getElementById('pill-4').classList.add('done');
+    document.getElementById('final-score').textContent = score;
+    showScreen('screen-win');
+    playFanfare();
+    launchConfetti();
+  }
+
+  function launchConfetti() {
+    const app = document.getElementById('app');
+    const colors = ['#ff6f61', '#4ecdc4', '#ffe66d', '#9b59b6', '#2ecc71', '#3498db'];
+    for (let i = 0; i < 45; i++) {
+      const conf = document.createElement('div');
+      conf.className = 'confetti';
+      conf.style.left = Math.random() * 100 + '%';
+      conf.style.top = '-15px';
+      conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+      conf.style.animationDuration = (2 + Math.random() * 2) + 's';
+      app.appendChild(conf);
+      setTimeout(() => conf.remove(), 4000);
+    }
+  }
+</script>
+</body>
+</html>
+
